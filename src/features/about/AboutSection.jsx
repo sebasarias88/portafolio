@@ -1,0 +1,264 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FiUser, FiCode, FiAward, FiMapPin, FiMail, FiCalendar } from 'react-icons/fi';
+import { Card, Button, Section, Container } from '../../shared/components';
+import { useTranslation } from 'react-i18next';
+import { PORTFOLIO_INFO, SKILLS } from '../../shared/constants';
+
+const AboutSection = () => {
+  const { t } = useTranslation();
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, scale: 0.9 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const stats = [
+    { label: t('about.stats.yearsExperience', 'Years Experience'), value: '3+', icon: FiCalendar },
+    { label: t('about.stats.projectsCompleted', 'Projects Completed'), value: '20+', icon: FiCode },
+    { label: t('about.stats.technologies', 'Technologies'), value: '15+', icon: FiAward },
+    { label: t('about.stats.happyClients', 'Happy Clients'), value: '10+', icon: FiUser }
+  ];
+
+  const achievements = [
+    {
+      title: t('about.achievements.fullStack.title', 'Full Stack Development'),
+      description: t('about.achievements.fullStack.description', 'Built scalable web applications using modern technologies'),
+      year: '2023'
+    },
+    {
+      title: t('about.achievements.react.title', 'React Specialist'),
+      description: t('about.achievements.react.description', 'Developed complex user interfaces with React ecosystem'),
+      year: '2022'
+    },
+    {
+      title: t('about.achievements.problemSolver.title', 'Problem Solver'),
+      description: t('about.achievements.problemSolver.description', 'Solved complex technical challenges in production environments'),
+      year: '2021'
+    }
+  ];
+
+  return (
+    <Section id="about" background="white">
+      <Container>
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {/* Section Header */}
+          <motion.div className="text-center mb-16" variants={itemVariants}>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+              {t('about.title')}
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              {t('about.subtitle')}
+            </p>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            {/* Left Column - Photo and Personal Info */}
+            <motion.div variants={itemVariants}>
+              {/* Profile Photo */}
+              <motion.div
+                className="relative mb-8"
+                whileHover={{ scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <div className="w-80 h-80 mx-auto relative">
+                  {/* Placeholder for profile photo */}
+                  <div className="w-full h-full bg-gradient-to-br from-blue-400 to-purple-600 rounded-2xl flex items-center justify-center text-white text-6xl font-bold shadow-2xl">
+                    SA
+                  </div>
+                  {/* Decorative elements */}
+                  <div className="absolute -top-4 -right-4 w-8 h-8 bg-yellow-400 rounded-full animate-pulse" />
+                  <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-pink-400 rounded-full animate-pulse delay-1000" />
+                </div>
+              </motion.div>
+
+              {/* Personal Information */}
+              <Card className="p-6">
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">{t('about.personalInfo', 'Personal Information')}</h3>
+                <div className="space-y-4">
+                  <div className="flex items-center space-x-3">
+                    <FiUser className="w-5 h-5 text-blue-600" />
+                    <span className="text-gray-700">{PORTFOLIO_INFO.name}</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <FiMapPin className="w-5 h-5 text-blue-600" />
+                    <span className="text-gray-700">{PORTFOLIO_INFO.location}</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <FiMail className="w-5 h-5 text-blue-600" />
+                    <span className="text-gray-700">{PORTFOLIO_INFO.email}</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <FiCode className="w-5 h-5 text-blue-600" />
+                    <span className="text-gray-700">{PORTFOLIO_INFO.title}</span>
+                  </div>
+                </div>
+              </Card>
+            </motion.div>
+
+            {/* Right Column - Story and Skills */}
+            <motion.div variants={itemVariants} className="space-y-8">
+              {/* Personal Story */}
+              <Card className="p-6">
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{t('about.myStory', 'My Story')}</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed">
+                  <p>
+                    {t('about.description')}
+                  </p>
+                  <p>
+                    {t('about.secondDescription', 'When I\'m not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing knowledge with the developer community.')}
+                  </p>
+                </div>
+              </Card>
+
+              {/* Key Skills */}
+              <Card className="p-6">
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">{t('about.keySkills', 'Key Skills')}</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  {Object.entries(SKILLS).map(([category, skills]) => (
+                    <div key={category} className="space-y-2">
+                      <h4 className="font-semibold text-gray-800 dark:text-gray-200 capitalize">
+                        {category}
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {skills.slice(0, 3).map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm rounded-full"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </motion.div>
+          </div>
+
+          {/* Statistics Section */}
+          <motion.div
+            className="mt-16"
+            variants={itemVariants}
+          >
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {stats.map((stat, index) => {
+                const Icon = stat.icon;
+                return (
+                  <motion.div
+                    key={stat.label}
+                    className="text-center"
+                    variants={cardVariants}
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <Card className="p-6">
+                      <Icon className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+                      <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                        {stat.value}
+                      </div>
+                      <div className="text-gray-600 text-sm">
+                        {stat.label}
+                      </div>
+                    </Card>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Achievements Section */}
+          <motion.div
+            className="mt-16"
+            variants={itemVariants}
+          >
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-8">
+              {t('about.professionalAchievements', 'Professional Achievements')}
+            </h3>
+            <div className="grid md:grid-cols-3 gap-6">
+              {achievements.map((achievement, index) => (
+                <motion.div
+                  key={achievement.title}
+                  variants={cardVariants}
+                  whileHover={{ y: -5 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <Card className="p-6 h-full">
+                    <div className="text-sm text-blue-600 font-semibold mb-2">
+                      {achievement.year}
+                    </div>
+                    <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                      {achievement.title}
+                    </h4>
+                    <p className="text-gray-600 leading-relaxed">
+                      {achievement.description}
+                    </p>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Call to Action */}
+          <motion.div
+            className="mt-16 text-center"
+            variants={itemVariants}
+          >
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => window.location.href = '#contact'}
+              className="mr-4"
+            >
+              {t('about.getInTouch', 'Get In Touch')}
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => window.location.href = '#projects'}
+            >
+              {t('about.viewMyWork', 'View My Work')}
+            </Button>
+          </motion.div>
+        </motion.div>
+      </Container>
+    </Section>
+  );
+};
+
+export default AboutSection;

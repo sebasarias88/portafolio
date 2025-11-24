@@ -1,0 +1,182 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "close": "Cerrar"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "title": "Soy un",
+    "subtitle": "Apasionado por crear aplicaciones web modernas, eficientes y fáciles de usar.",
+    "viewWork": "Ver Mi Trabajo",
+    "downloadCV": "Descargar CV",
+    "roles": {
+      "fullStack": "Desarrollador Full Stack",
+      "reactSpecialist": "Especialista en React",
+      "problemSolver": "Solucionador de Problemas",
+      "creativeThinker": "Pensador Creativo",
+      "passionateCoder": "Programador Apasionado"
+    }
+  },
+  "about": {
+    "title": "Acerca de Mí",
+    "subtitle": "Conoce más sobre mí",
+    "description": "Soy un Desarrollador Full Stack apasionado con experiencia en tecnologías web modernas. Me encanta crear aplicaciones eficientes, escalables y fáciles de usar que resuelvan problemas del mundo real.",
+    "personalInfo": "Información Personal",
+    "myStory": "Mi Historia",
+    "secondDescription": "Cuando no estoy programando, puedes encontrarme explorando nuevas tecnologías, contribuyendo a proyectos de código abierto, o compartiendo conocimiento con la comunidad de desarrolladores.",
+    "keySkills": "Habilidades Clave",
+    "professionalAchievements": "Logros Profesionales",
+    "getInTouch": "Ponte en Contacto",
+    "viewMyWork": "Ver Mi Trabajo",
+    "stats": {
+      "yearsExperience": "Años de Experiencia",
+      "projectsCompleted": "Proyectos Completados",
+      "technologies": "Tecnologías",
+      "happyClients": "Clientes Satisfechos"
+    },
+    "achievements": {
+      "fullStack": {
+        "title": "Desarrollo Full Stack",
+        "description": "Construí aplicaciones web escalables usando tecnologías modernas"
+      },
+      "react": {
+        "title": "Especialista en React",
+        "description": "Desarrollé interfaces de usuario complejas con el ecosistema React"
+      },
+      "problemSolver": {
+        "title": "Solucionador de Problemas",
+        "description": "Resolví desafíos técnicos complejos en entornos de producción"
+      }
+    },
+    "experience": "Años de Experiencia",
+    "projects": "Proyectos Completados",
+    "clients": "Clientes Satisfechos",
+    "awards": "Premios Ganados"
+  },
+  "skills": {
+    "title": "Habilidades y Experiencia",
+    "subtitle": "Mis habilidades técnicas y conocimientos",
+    "technologies": "tecnologías",
+    "averageProficiency": "Promedio de competencia",
+    "readyToWork": "¿Listo para llevar estas habilidades a tu próximo proyecto?",
+    "letsWorkTogether": "Trabajemos Juntos",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Base de Datos",
+      "tools": "Herramientas y Otros"
+    }
+  },
+  "projects": {
+    "title": "Mis Proyectos",
+    "subtitle": "Algunos de mis trabajos recientes",
+    "wantToSeeMore": "¿Quieres ver más de mi trabajo o colaborar en un proyecto?",
+    "letsWorkTogether": "Trabajemos Juntos",
+    "viewProject": "Ver Proyecto",
+    "viewCode": "Ver Código",
+    "all": "Todos",
+    "web": "Web",
+    "mobile": "Móvil",
+    "design": "Diseño",
+    "viewDetails": "Ver Detalles",
+    "featured": "Destacado",
+    "more": "más",
+    "liveDemo": "Demo en Vivo",
+    "code": "Código",
+    "description": "Descripción del Proyecto",
+    "technologies": "Tecnologías Utilizadas",
+    "viewLiveDemo": "Ver Demo en Vivo",
+    "viewSourceCode": "Ver Código Fuente",
+    "items": {
+      "1": {
+        "title": "Plataforma de E-Commerce",
+        "description": "Una plataforma moderna de comercio electrónico construida con React, Node.js y MongoDB. Incluye autenticación de usuarios, gestión de productos, carrito de compras e integración de pagos."
+      },
+      "2": {
+        "title": "Aplicación de Gestión de Tareas",
+        "description": "Una aplicación colaborativa de gestión de tareas con actualizaciones en tiempo real, funcionalidad de arrastrar y soltar, y características de colaboración en equipo."
+      },
+      "3": {
+        "title": "Panel de Clima",
+        "description": "Un hermoso panel de clima con datos en tiempo real, mapas interactivos y pronósticos detallados del clima para múltiples ubicaciones."
+      },
+      "4": {
+        "title": "Servicio de API REST",
+        "description": "Un servicio completo de API REST con autenticación, limitación de velocidad y documentación completa construida con Nest.js."
+      },
+      "5": {
+        "title": "Sitio Web de Portafolio",
+        "description": "Un sitio web de portafolio moderno y responsivo que muestra mis habilidades y proyectos con animaciones suaves y diseño profesional."
+      },
+      "6": {
+        "title": "Aplicación de Chat",
+        "description": "Una aplicación de chat en tiempo real con autenticación de usuarios, historial de mensajes y capacidades de compartir archivos."
+      }
+    }
+  },
+  "contact": {
+    "getInTouch": "Ponte en Contacto",
+    "subtitle": "¿Listo para comenzar un proyecto o solo quieres charlar? ¡Conectemos!",
+    "letsConnect": "Conectemos",
+    "description": "Siempre estoy interesado en nuevas oportunidades y proyectos emocionantes. Ya sea que tengas una pregunta o solo quieras saludar, ¡haré lo posible por responderte!",
+    "name": "Nombre",
+    "email": "Correo",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "sendMessage": "Enviar Mensaje",
+    "sending": "Enviando...",
+    "success": "¡Mensaje enviado exitosamente!",
+    "error": "Error al enviar mensaje. Por favor intenta de nuevo.",
+    "contactInfo": "Información de Contacto",
+    "location": "Ubicación",
+    "phone": "Teléfono",
+    "followMe": "Sígueme",
+    "quickContact": "Contacto Rápido",
+    "sendMessageTitle": "Enviar Mensaje",
+    "namePlaceholder": "Tu nombre",
+    "emailPlaceholder": "tu.email@ejemplo.com",
+    "subjectPlaceholder": "¿De qué se trata?",
+    "messagePlaceholder": "Cuéntame sobre tu proyecto o simplemente saluda...",
+    "errors": {
+      "nameRequired": "El nombre es requerido",
+      "nameMinLength": "El nombre debe tener al menos 2 caracteres",
+      "emailRequired": "El correo es requerido",
+      "emailInvalid": "Por favor ingresa un correo válido",
+      "subjectRequired": "El asunto es requerido",
+      "subjectMinLength": "El asunto debe tener al menos 5 caracteres",
+      "messageRequired": "El mensaje es requerido",
+      "messageMinLength": "El mensaje debe tener al menos 10 caracteres"
+    }
+  },
+  "footer": {
+    "allRightsReserved": "Todos los derechos reservados.",
+    "copyright": "Todos los derechos reservados.",
+    "madeWith": "Hecho con ❤️ por"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Algo salió mal",
+    "tryAgain": "Intentar de Nuevo",
+    "refresh": "Actualizar Página",
+    "close": "Cerrar",
+    "menu": "Menú",
+    "navigation": "Navegación"
+  },
+  "portfolio": {
+    "name": "Sebastián Arias",
+    "title": "Desarrollador Full Stack",
+    "location": "Colombia",
+    "description": "Apasionado por crear aplicaciones web modernas, eficientes y fáciles de usar.",
+    "keywords": "React, JavaScript, Node.js, Full Stack, Desarrollo Web"
+  },
+  "whatsapp": {
+    "buttonText": "WhatsApp",
+    "defaultMessage": "¡Hola Sebastián! Me interesa tu trabajo como desarrollador.",
+    "ariaLabel": "Contactar por WhatsApp"
+  }
+}

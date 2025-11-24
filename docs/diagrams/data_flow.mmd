@@ -1,0 +1,66 @@
+graph TD
+    %% User Interactions
+    subgraph "User Interactions"
+        A[User Visits Portfolio] --> B[Load Initial Page]
+        C[User Scrolls] --> D[Navigation Updates]
+        E[User Clicks Contact] --> F[Contact Form Submission]
+        G[User Views Projects] --> H[Project Data Display]
+    end
+
+    %% Data Sources
+    subgraph "Data Sources"
+        I[Static Content - About/Skills]
+        J[GitHub API - Projects]
+        K[Contact Form Data]
+        L[Social Media Links]
+    end
+
+    %% Processing
+    subgraph "Data Processing"
+        M[React State Management]
+        N[Component Props]
+        O[Animation Triggers]
+        P[Form Validation]
+    end
+
+    %% Output
+    subgraph "User Experience"
+        Q[Smooth Animations]
+        R[Responsive Layout]
+        S[Interactive Elements]
+        T[Professional Presentation]
+    end
+
+    %% Data Flow
+    B --> I
+    B --> M
+    
+    D --> O
+    O --> Q
+    
+    F --> P
+    P --> K
+    K --> M
+    
+    H --> J
+    J --> M
+    
+    M --> N
+    N --> R
+    N --> S
+    
+    I --> T
+    Q --> T
+    R --> T
+    S --> T
+
+    %% Styling
+    classDef interactions fill:#e3f2fd
+    classDef data fill:#f1f8e9
+    classDef processing fill:#fff3e0
+    classDef output fill:#fce4ec
+    
+    class A,B,C,D,E,F,G,H interactions
+    class I,J,K,L data
+    class M,N,O,P processing
+    class Q,R,S,T output

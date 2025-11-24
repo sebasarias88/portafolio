@@ -1,0 +1,182 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "title": "I'm a",
+    "subtitle": "Passionate about creating modern, efficient, and user-friendly web applications.",
+    "viewWork": "View My Work",
+    "downloadCV": "Download CV",
+    "roles": {
+      "fullStack": "Full Stack Developer",
+      "reactSpecialist": "React Specialist",
+      "problemSolver": "Problem Solver",
+      "creativeThinker": "Creative Thinker",
+      "passionateCoder": "Passionate Coder"
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Get to know me better",
+    "description": "I'm a passionate Full Stack Developer with expertise in modern web technologies. I love creating efficient, scalable, and user-friendly applications that solve real-world problems.",
+    "personalInfo": "Personal Information",
+    "myStory": "My Story",
+    "secondDescription": "When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing knowledge with the developer community.",
+    "keySkills": "Key Skills",
+    "professionalAchievements": "Professional Achievements",
+    "getInTouch": "Get In Touch",
+    "viewMyWork": "View My Work",
+    "stats": {
+      "yearsExperience": "Years Experience",
+      "projectsCompleted": "Projects Completed",
+      "technologies": "Technologies",
+      "happyClients": "Happy Clients"
+    },
+    "achievements": {
+      "fullStack": {
+        "title": "Full Stack Development",
+        "description": "Built scalable web applications using modern technologies"
+      },
+      "react": {
+        "title": "React Specialist",
+        "description": "Developed complex user interfaces with React ecosystem"
+      },
+      "problemSolver": {
+        "title": "Problem Solver",
+        "description": "Solved complex technical challenges in production environments"
+      }
+    },
+    "experience": "Years of Experience",
+    "projects": "Projects Completed",
+    "clients": "Happy Clients",
+    "awards": "Awards Won"
+  },
+  "skills": {
+    "title": "Skills & Expertise",
+    "subtitle": "My technical skills and knowledge",
+    "technologies": "technologies",
+    "averageProficiency": "Average proficiency",
+    "readyToWork": "Ready to bring these skills to your next project?",
+    "letsWorkTogether": "Let's Work Together",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Database",
+      "tools": "Tools & Others"
+    }
+  },
+  "projects": {
+    "title": "My Projects",
+    "subtitle": "Some of my recent work",
+    "wantToSeeMore": "Want to see more of my work or collaborate on a project?",
+    "letsWorkTogether": "Let's Work Together",
+    "viewProject": "View Project",
+    "viewCode": "View Code",
+    "all": "All",
+    "web": "Web",
+    "mobile": "Mobile",
+    "design": "Design",
+    "viewDetails": "View Details",
+    "featured": "Featured",
+    "more": "more",
+    "liveDemo": "Live Demo",
+    "code": "Code",
+    "description": "Project Description",
+    "technologies": "Technologies Used",
+    "viewLiveDemo": "View Live Demo",
+    "viewSourceCode": "View Source Code",
+    "items": {
+      "1": {
+        "title": "E-Commerce Platform",
+        "description": "A modern e-commerce platform built with React, Node.js, and MongoDB. Features include user authentication, product management, shopping cart, and payment integration."
+      },
+      "2": {
+        "title": "Task Management App",
+        "description": "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features."
+      },
+      "3": {
+        "title": "Weather Dashboard",
+        "description": "A beautiful weather dashboard with real-time data, interactive maps, and detailed weather forecasts for multiple locations."
+      },
+      "4": {
+        "title": "REST API Service",
+        "description": "A comprehensive REST API service with authentication, rate limiting, and comprehensive documentation built with Nest.js."
+      },
+      "5": {
+        "title": "Portfolio Website",
+        "description": "A modern, responsive portfolio website showcasing my skills and projects with smooth animations and professional design."
+      },
+      "6": {
+        "title": "Chat Application",
+        "description": "A real-time chat application with user authentication, message history, and file sharing capabilities."
+      }
+    }
+  },
+  "contact": {
+    "getInTouch": "Get In Touch",
+    "subtitle": "Ready to start a project or just want to chat? Let's connect!",
+    "letsConnect": "Let's Connect",
+    "description": "I'm always interested in new opportunities and exciting projects. Whether you have a question or just want to say hi, I'll try my best to get back to you!",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "sendMessage": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Error sending message. Please try again.",
+    "contactInfo": "Contact Information",
+    "location": "Location",
+    "phone": "Phone",
+    "followMe": "Follow Me",
+    "quickContact": "Quick Contact",
+    "sendMessageTitle": "Send Message",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "your.email@example.com",
+    "subjectPlaceholder": "What's this about?",
+    "messagePlaceholder": "Tell me about your project or just say hello...",
+    "errors": {
+      "nameRequired": "Name is required",
+      "nameMinLength": "Name must be at least 2 characters",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "subjectRequired": "Subject is required",
+      "subjectMinLength": "Subject must be at least 5 characters",
+      "messageRequired": "Message is required",
+      "messageMinLength": "Message must be at least 10 characters"
+    }
+  },
+  "footer": {
+    "allRightsReserved": "All rights reserved.",
+    "copyright": "All rights reserved.",
+    "madeWith": "Made with ❤️ by"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "tryAgain": "Try Again",
+    "refresh": "Refresh Page",
+    "close": "Close",
+    "menu": "Menu",
+    "navigation": "Navigation"
+  },
+  "portfolio": {
+    "name": "Sebastián Arias",
+    "title": "Full Stack Developer",
+    "location": "Colombia",
+    "description": "Passionate about creating modern, efficient, and user-friendly web applications.",
+    "keywords": "React, JavaScript, Node.js, Full Stack, Web Development"
+  },
+  "whatsapp": {
+    "buttonText": "WhatsApp",
+    "defaultMessage": "Hello Sebastián! I'm interested in your work as a developer.",
+    "ariaLabel": "Contact via WhatsApp"
+  }
+}

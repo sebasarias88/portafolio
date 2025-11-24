@@ -1,0 +1,76 @@
+graph TD
+    %% User Interface Layer
+    subgraph "Frontend - React Portfolio"
+        A[User Browser] --> B[React App - Vite]
+        B --> C[Navigation Component]
+        B --> D[Hero Component]
+        B --> E[About Component]
+        B --> F[Skills Component]
+        B --> G[Projects Component]
+        B --> H[Contact Component]
+    end
+
+    %% Shared Components
+    subgraph "Shared Components"
+        I[Button Component]
+        J[Card Component]
+        K[Section Component]
+        L[Animation Utilities]
+        M[Responsive Utilities]
+    end
+
+    %% External Services
+    subgraph "External Services"
+        N[GitHub API - Projects]
+        O[Email Service - Contact Form]
+        P[Social Media APIs]
+    end
+
+    %% Styling and Animation
+    subgraph "Styling & Animation"
+        Q[TailwindCSS]
+        R[Framer Motion]
+        S[Custom Theme]
+    end
+
+    %% Development Tools
+    subgraph "Development & Deployment"
+        T[Docker Container]
+        U[Vite Dev Server]
+        V[Production Build]
+        W[Static Hosting]
+    end
+
+    %% Connections
+    C --> I
+    D --> I
+    E --> J
+    F --> J
+    G --> J
+    H --> I
+    
+    B --> Q
+    B --> R
+    B --> S
+    
+    G --> N
+    H --> O
+    H --> P
+    
+    B --> T
+    T --> U
+    T --> V
+    V --> W
+
+    %% Styling
+    classDef frontend fill:#e1f5fe
+    classDef shared fill:#f3e5f5
+    classDef external fill:#fff3e0
+    classDef styling fill:#e8f5e8
+    classDef deployment fill:#fce4ec
+    
+    class A,B,C,D,E,F,G,H frontend
+    class I,J,K,L,M shared
+    class N,O,P external
+    class Q,R,S styling
+    class T,U,V,W deployment
