@@ -182,23 +182,23 @@ const ContactSection = () => {
                       className="group"
                     >
                       <Card className={`${colors.bg} ${colors.border} border-2`}>
-                        <div className="flex items-center space-x-4">
-                          <div className={`p-3 rounded-lg bg-white ${colors.icon}`}>
+                        <div className="flex items-center space-x-4 p-4">
+                          <div className={`p-4 rounded-lg bg-white dark:bg-gray-800 ${colors.icon}`}>
                             <Icon className="w-6 h-6" />
                           </div>
                           <div className="flex-1">
-                            <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
+                            <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
                               {info.title}
                             </h4>
                             {info.link ? (
                               <a
                                 href={info.link}
-                                className={`${colors.text} hover:underline transition-colors`}
+                                className={`${colors.text} hover:underline transition-colors text-base`}
                               >
                                 {info.value}
                               </a>
                             ) : (
-                              <p className={colors.text}>{info.value}</p>
+                              <p className={`${colors.text} text-base`}>{info.value}</p>
                             )}
                           </div>
                         </div>

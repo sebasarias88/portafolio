@@ -7,7 +7,8 @@ export const PORTFOLIO_INFO = {
   phone: '+57 301 661 1852',
   location: 'Colombia',
   description: 'Passionate about creating modern, efficient, and user-friendly web applications.',
-  keywords: ['React', 'JavaScript', 'Node.js', 'Full Stack', 'Web Development']
+  keywords: ['React', 'JavaScript', 'Node.js', 'Full Stack', 'Web Development'],
+  cvUrl: '/documents/CV_Sebastian_Arias.pdf'
 };
 
 export const SOCIAL_LINKS = {
@@ -20,16 +21,22 @@ export const SOCIAL_LINKS = {
 
 export const SKILLS = {
   frontend: [
-    'JavaScript', 'React', 'Next.js', 'TypeScript', 'HTML', 'CSS', 'TailwindCSS'
+    'React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'
   ],
   backend: [
-    'Node.js', 'Nest.js', 'Express.js', 'REST APIs', 'GraphQL'
+    'Node.js', 'NestJS', 'Express.js'
   ],
   database: [
-    'MySQL', 'MongoDB', 'PostgreSQL', 'Redis'
+    'PostgreSQL', 'MySQL', 'MongoDB', 'Supabase', 'Firebase'
   ],
-  tools: [
-    'Git', 'Docker', 'AWS', 'Vercel', 'Figma'
+  apis: [
+    'REST', 'GraphQL', 'Postman'
+  ],
+  devops: [
+    'Docker', 'AWS'
+  ],
+  others: [
+    'Git', 'GitHub', 'n8n'
   ]
 };
 

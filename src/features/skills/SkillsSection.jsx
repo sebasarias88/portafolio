@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   FiCode, FiDatabase, FiServer, FiTool, 
-  FiFileText, FiLayers, FiGitBranch, FiPackage,
-  FiZap, FiShield, FiGlobe, FiMonitor
+  FiGlobe, FiPackage, FiGitBranch, FiCloud,
+  FiZap, FiLayers, FiMonitor, FiSettings
 } from 'react-icons/fi';
 import { Card, Section, Container } from '../../shared/components';
 import { SKILLS } from '../../shared/constants';
@@ -56,88 +56,65 @@ const SkillsSection = () => {
     }
   };
 
-  const progressVariants = {
-    hidden: { width: 0 },
-    visible: (level) => ({
-      width: `${level}%`,
+  const skillCardVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: (index) => ({
+      opacity: 1,
+      scale: 1,
       transition: {
-        duration: 1,
-        delay: 0.5,
+        duration: 0.4,
+        delay: index * 0.05,
         ease: "easeOut"
       }
-    })
+    }),
+    hover: {
+      scale: 1.08,
+      y: -8,
+      transition: {
+        duration: 0.2,
+        ease: "easeOut"
+      }
+    }
   };
 
   // Technology icons mapping
   const getTechnologyIcon = (tech) => {
     const iconMap = {
       // Frontend
-      'JavaScript': FiCode,
       'React': FiZap,
       'Next.js': FiGlobe,
       'TypeScript': FiCode,
-      'HTML': FiFileText,
-      'CSS': FiLayers,
-      'TailwindCSS': FiLayers,
+      'JavaScript': FiCode,
+      'Tailwind CSS': FiLayers,
       
       // Backend
       'Node.js': FiServer,
-      'Nest.js': FiServer,
+      'NestJS': FiServer,
       'Express.js': FiServer,
-      'REST APIs': FiCode,
-      'GraphQL': FiCode,
       
       // Database
+      'PostgreSQL': FiDatabase,
       'MySQL': FiDatabase,
       'MongoDB': FiDatabase,
-      'PostgreSQL': FiDatabase,
-      'Redis': FiDatabase,
+      'Supabase': FiDatabase,
+      'Firebase': FiDatabase,
       
-      // Tools
-      'Git': FiGitBranch,
+      // APIs
+      'REST': FiCode,
+      'GraphQL': FiCode,
+      'Postman': FiTool,
+      
+      // DevOps
       'Docker': FiPackage,
-      'AWS': FiGlobe,
-      'Vercel': FiGlobe,
-      'Figma': FiMonitor
+      'AWS': FiCloud,
+      
+      // Others
+      'Git': FiGitBranch,
+      'GitHub': FiGitBranch,
+      'n8n': FiSettings
     };
     
     return iconMap[tech] || FiCode;
-  };
-
-  // Skill levels (percentage of proficiency)
-  const getSkillLevel = (tech) => {
-    const levels = {
-      // Frontend - High proficiency
-      'JavaScript': 95,
-      'React': 90,
-      'Next.js': 85,
-      'TypeScript': 80,
-      'HTML': 95,
-      'CSS': 90,
-      'TailwindCSS': 85,
-      
-      // Backend - High proficiency
-      'Node.js': 88,
-      'Nest.js': 82,
-      'Express.js': 85,
-      'REST APIs': 90,
-      'GraphQL': 75,
-      
-      // Database - Good proficiency
-      'MySQL': 85,
-      'MongoDB': 80,
-      'PostgreSQL': 75,
-      'Redis': 70,
-      
-      // Tools - Good proficiency
-      'Git': 90,
-      'Docker': 75,
-      'AWS': 70,
-      'Vercel': 85,
-      'Figma': 65
-    };
-    
-    return levels[tech] || 70;
   };
 
   // Category icons
@@ -145,34 +122,66 @@ const SkillsSection = () => {
     frontend: FiMonitor,
     backend: FiServer,
     database: FiDatabase,
-    tools: FiTool
+    apis: FiGlobe,
+    devops: FiCloud,
+    others: FiTool
   };
 
-  // Category colors
+  // Category colors with dark mode support
   const categoryColors = {
     frontend: {
-      bg: 'bg-blue-50',
-      border: 'border-blue-200',
-      text: 'text-blue-800',
-      progress: 'bg-blue-500'
+      bg: 'bg-blue-50 dark:bg-blue-900/20',
+      border: 'border-blue-200 dark:border-blue-700',
+      text: 'text-blue-800 dark:text-blue-300',
+      iconBg: 'bg-blue-100 dark:bg-blue-800',
+      cardBg: 'bg-white dark:bg-gray-800',
+      cardBorder: 'border-gray-200 dark:border-gray-700',
+      hoverBg: 'bg-blue-50 dark:bg-blue-900/30'
     },
     backend: {
-      bg: 'bg-green-50',
-      border: 'border-green-200',
-      text: 'text-green-800',
-      progress: 'bg-green-500'
+      bg: 'bg-green-50 dark:bg-green-900/20',
+      border: 'border-green-200 dark:border-green-700',
+      text: 'text-green-800 dark:text-green-300',
+      iconBg: 'bg-green-100 dark:bg-green-800',
+      cardBg: 'bg-white dark:bg-gray-800',
+      cardBorder: 'border-gray-200 dark:border-gray-700',
+      hoverBg: 'bg-green-50 dark:bg-green-900/30'
     },
     database: {
-      bg: 'bg-purple-50',
-      border: 'border-purple-200',
-      text: 'text-purple-800',
-      progress: 'bg-purple-500'
+      bg: 'bg-purple-50 dark:bg-purple-900/20',
+      border: 'border-purple-200 dark:border-purple-700',
+      text: 'text-purple-800 dark:text-purple-300',
+      iconBg: 'bg-purple-100 dark:bg-purple-800',
+      cardBg: 'bg-white dark:bg-gray-800',
+      cardBorder: 'border-gray-200 dark:border-gray-700',
+      hoverBg: 'bg-purple-50 dark:bg-purple-900/30'
     },
-    tools: {
-      bg: 'bg-orange-50',
-      border: 'border-orange-200',
-      text: 'text-orange-800',
-      progress: 'bg-orange-500'
+    apis: {
+      bg: 'bg-indigo-50 dark:bg-indigo-900/20',
+      border: 'border-indigo-200 dark:border-indigo-700',
+      text: 'text-indigo-800 dark:text-indigo-300',
+      iconBg: 'bg-indigo-100 dark:bg-indigo-800',
+      cardBg: 'bg-white dark:bg-gray-800',
+      cardBorder: 'border-gray-200 dark:border-gray-700',
+      hoverBg: 'bg-indigo-50 dark:bg-indigo-900/30'
+    },
+    devops: {
+      bg: 'bg-orange-50 dark:bg-orange-900/20',
+      border: 'border-orange-200 dark:border-orange-700',
+      text: 'text-orange-800 dark:text-orange-300',
+      iconBg: 'bg-orange-100 dark:bg-orange-800',
+      cardBg: 'bg-white dark:bg-gray-800',
+      cardBorder: 'border-gray-200 dark:border-gray-700',
+      hoverBg: 'bg-orange-50 dark:bg-orange-900/30'
+    },
+    others: {
+      bg: 'bg-gray-50 dark:bg-gray-800/50',
+      border: 'border-gray-200 dark:border-gray-700',
+      text: 'text-gray-800 dark:text-gray-300',
+      iconBg: 'bg-gray-100 dark:bg-gray-700',
+      cardBg: 'bg-white dark:bg-gray-800',
+      cardBorder: 'border-gray-200 dark:border-gray-700',
+      hoverBg: 'bg-gray-50 dark:bg-gray-800/70'
     }
   };
 
@@ -190,13 +199,13 @@ const SkillsSection = () => {
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
               {t('skills.title')}
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               {t('skills.subtitle')}
             </p>
           </motion.div>
 
-          {/* Skills Grid */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
+          {/* Skills Grid by Category */}
+          <div className="space-y-12 mb-16">
             {Object.entries(SKILLS).map(([category, skills]) => {
               const CategoryIcon = categoryIcons[category];
               const colors = categoryColors[category];
@@ -204,66 +213,53 @@ const SkillsSection = () => {
               return (
                 <motion.div
                   key={category}
-                  variants={cardVariants}
-                  whileHover="hover"
+                  variants={itemVariants}
                   className="space-y-6"
                 >
                   {/* Category Header */}
-                  <div className="flex items-center space-x-3 mb-6">
-                    <div className={`p-3 rounded-lg ${colors.bg} ${colors.border} border`}>
+                  <div className="flex items-center space-x-4 mb-6">
+                    <div className={`p-3 rounded-xl ${colors.iconBg} ${colors.border} border-2`}>
                       <CategoryIcon className={`w-6 h-6 ${colors.text}`} />
                     </div>
                     <div>
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white capitalize">
                         {t(`skills.categories.${category}`, category)}
                       </h3>
-                      <p className="text-gray-600">
+                      <p className="text-gray-600 dark:text-gray-400 text-sm">
                         {skills.length} {t('skills.technologies', 'technologies')}
                       </p>
                     </div>
                   </div>
 
-                  {/* Skills List */}
-                  <div className="space-y-4">
-                    {skills.map((skill) => {
+                  {/* Skills Grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    {skills.map((skill, index) => {
                       const Icon = getTechnologyIcon(skill);
-                      const level = getSkillLevel(skill);
+                      const isHovered = hoveredSkill === `${category}-${skill}`;
                       
                       return (
                         <motion.div
                           key={skill}
-                          className={`p-4 rounded-lg border transition-all duration-300 ${
-                            hoveredSkill === skill 
-                              ? `${colors.bg} ${colors.border} border-2` 
-                              : 'bg-white border-gray-200'
+                          custom={index}
+                          variants={skillCardVariants}
+                          whileHover="hover"
+                          className={`group relative ${colors.cardBg} ${colors.cardBorder} border rounded-xl p-4 transition-all duration-300 cursor-pointer ${
+                            isHovered ? `${colors.hoverBg} ${colors.border} border-2 shadow-lg` : 'shadow-sm hover:shadow-md'
                           }`}
-                          onHoverStart={() => setHoveredSkill(skill)}
+                          onHoverStart={() => setHoveredSkill(`${category}-${skill}`)}
                           onHoverEnd={() => setHoveredSkill(null)}
-                          whileHover={{ scale: 1.02 }}
                         >
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center space-x-3">
-                              <Icon className={`w-5 h-5 ${colors.text}`} />
-                              <span className="font-semibold text-gray-900 dark:text-white">
-                                {skill}
-                              </span>
+                          <div className="flex flex-col items-center justify-center space-y-3">
+                            <div className={`p-3 rounded-lg ${colors.iconBg} transition-transform duration-300 group-hover:scale-110`}>
+                              <Icon className={`w-6 h-6 ${colors.text}`} />
                             </div>
-                            <span className={`text-sm font-medium ${colors.text}`}>
-                              {level}%
+                            <span className={`text-sm font-semibold text-center ${colors.text} dark:text-gray-200 transition-colors duration-300`}>
+                              {skill}
                             </span>
                           </div>
                           
-                          {/* Progress Bar */}
-                          <div className="w-full bg-gray-200 rounded-full h-2">
-                            <motion.div
-                              className={`h-2 rounded-full ${colors.progress}`}
-                              variants={progressVariants}
-                              custom={level}
-                              initial="hidden"
-                              whileInView="visible"
-                              viewport={{ once: true }}
-                            />
-                          </div>
+                          {/* Hover effect overlay */}
+                          <div className={`absolute inset-0 ${colors.hoverBg} rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10`} />
                         </motion.div>
                       );
                     })}
@@ -273,34 +269,33 @@ const SkillsSection = () => {
             })}
           </div>
 
-          {/* Skills Summary */}
+          {/* Skills Summary Cards */}
           <motion.div
             variants={itemVariants}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12"
           >
             {Object.entries(SKILLS).map(([category, skills]) => {
+              const CategoryIcon = categoryIcons[category];
               const colors = categoryColors[category];
-              const avgLevel = Math.round(
-                skills.reduce((sum, skill) => sum + getSkillLevel(skill), 0) / skills.length
-              );
               
               return (
                 <motion.div
                   key={category}
                   variants={cardVariants}
-                  whileHover={{ scale: 1.05 }}
+                  whileHover="hover"
                 >
-                  <Card className="text-center p-6">
-                    <div className={`w-16 h-16 mx-auto mb-4 rounded-full ${colors.bg} flex items-center justify-center`}>
-                      <span className={`text-2xl font-bold ${colors.text}`}>
-                        {avgLevel}%
-                      </span>
+                  <Card className={`text-center p-6 ${colors.cardBg} ${colors.border} border-2 h-full`}>
+                    <div className={`w-14 h-14 mx-auto mb-3 rounded-xl ${colors.iconBg} flex items-center justify-center`}>
+                      <CategoryIcon className={`w-7 h-7 ${colors.text}`} />
                     </div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white capitalize mb-2">
-                      {category}
+                    <h4 className="font-bold text-lg text-gray-900 dark:text-white capitalize mb-1">
+                      {t(`skills.categories.${category}`, category)}
                     </h4>
-                    <p className="text-sm text-gray-600">
-                      {t('skills.averageProficiency', 'Average proficiency')}
+                    <p className={`text-2xl font-bold ${colors.text} mb-1`}>
+                      {skills.length}
+                    </p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">
+                      {t('skills.technologies', 'technologies')}
                     </p>
                   </Card>
                 </motion.div>
@@ -313,11 +308,11 @@ const SkillsSection = () => {
             className="text-center mt-16"
             variants={itemVariants}
           >
-            <p className="text-lg text-gray-600 mb-6">
+            <p className="text-lg text-gray-600 dark:text-gray-400 mb-6">
               {t('skills.readyToWork', 'Ready to bring these skills to your next project?')}
             </p>
             <motion.button
-              className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200"
+              className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => window.location.href = '#contact'}

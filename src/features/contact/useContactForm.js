@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import emailjs from '@emailjs/browser';
+import { EMAILJS_CONFIG } from '../../shared/config/emailjs';
 
 export const useContactForm = () => {
   const { t } = useTranslation();
@@ -103,12 +105,26 @@ export const useContactForm = () => {
     setSubmitStatus(null);
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Initialize EmailJS with public key
+      emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
       
-      // For now, we'll just simulate a successful submission
-      // In a real app, you would send the data to your backend
-      console.log('Form submitted:', formData);
+      // Prepare template parameters
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        to_email: 'sebasarias78@gmail.com', // Your email address
+      };
+
+      // Send email using EmailJS
+      const response = await emailjs.send(
+        EMAILJS_CONFIG.SERVICE_ID,
+        EMAILJS_CONFIG.TEMPLATE_ID,
+        templateParams
+      );
+
+      console.log('Email sent successfully!', response.status, response.text);
       
       setSubmitStatus('success');
       
@@ -124,8 +140,19 @@ export const useContactForm = () => {
       }, 3000);
       
     } catch (error) {
-      console.error('Form submission error:', error);
-      setSubmitStatus('error');
+      console.error('Email sending error:', error);
+      
+      // Check if it's a configuration error
+      if (
+        EMAILJS_CONFIG.SERVICE_ID === 'your_service_id' ||
+        EMAILJS_CONFIG.TEMPLATE_ID === 'your_template_id' ||
+        EMAILJS_CONFIG.PUBLIC_KEY === 'your_public_key'
+      ) {
+        console.error('EmailJS not configured. Please set up your EmailJS credentials in .env file');
+        setSubmitStatus('error');
+      } else {
+        setSubmitStatus('error');
+      }
     } finally {
       setIsSubmitting(false);
     }
