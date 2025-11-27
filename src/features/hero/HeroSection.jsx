@@ -12,13 +12,13 @@ const HeroSection = () => {
   const [isTyping, setIsTyping] = useState(true);
   const [textIndex, setTextIndex] = useState(0);
   
-  const texts = React.useMemo(() => [
+  const texts = [
     t('hero.roles.fullStack', 'Full Stack Developer'),
     t('hero.roles.reactSpecialist', 'React Specialist'),
     t('hero.roles.problemSolver', 'Problem Solver'),
     t('hero.roles.creativeThinker', 'Creative Thinker'),
     t('hero.roles.passionateCoder', 'Passionate Coder')
-  ], [t]);
+  ];
 
   // Typewriter effect
   useEffect(() => {

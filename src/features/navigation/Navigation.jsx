@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiHome, FiUser, FiCode, FiFolder, FiMail, FiSun, FiMoon } from 'react-icons/fi';
 import { NAVIGATION_ITEMS } from '../../shared/constants';

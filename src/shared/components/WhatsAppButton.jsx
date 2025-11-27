@@ -1,4 +1,3 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 import { FiPhone } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
