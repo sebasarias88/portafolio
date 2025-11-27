@@ -94,8 +94,27 @@ const HeroSection = () => {
   };
 
   const handleDownloadCV = () => {
-    // TODO: Add CV download functionality
-    console.log('Download CV clicked');
+    try {
+      const link = document.createElement('a');
+      // Use absolute path for better compatibility
+      link.href = `${window.location.origin}${PORTFOLIO_INFO.cvUrl}`;
+      link.download = 'CV_Sebastian_Arias.pdf';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      
+      // Append to body, click, and remove
+      document.body.appendChild(link);
+      link.click();
+      
+      // Clean up after a short delay
+      setTimeout(() => {
+        document.body.removeChild(link);
+      }, 100);
+    } catch (error) {
+      console.error('Error downloading CV:', error);
+      // Fallback: open in new tab if download fails
+      window.open(PORTFOLIO_INFO.cvUrl, '_blank');
+    }
   };
 
   return (
@@ -213,31 +232,46 @@ const HeroSection = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
             variants={itemVariants}
           >
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => scrollToElement('projects')}
-              className="group"
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <span>{t('hero.viewWork')}</span>
-              <motion.div
-                className="ml-2"
-                animate={{ x: [0, 5, 0] }}
-                transition={{ duration: 1, repeat: Infinity }}
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() => scrollToElement('projects')}
+                className="group shadow-lg hover:shadow-xl transition-all duration-300"
               >
-                →
-              </motion.div>
-            </Button>
+                <span>{t('hero.viewWork')}</span>
+                <motion.span
+                  className="ml-2 inline-block"
+                  animate={{ x: [0, 5, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  →
+                </motion.span>
+              </Button>
+            </motion.div>
             
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={handleDownloadCV}
-              className="group"
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <FiDownload className="mr-2" />
-              <span>{t('hero.downloadCV')}</span>
-            </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={handleDownloadCV}
+                className="group shadow-lg hover:shadow-xl transition-all duration-300 border-2"
+              >
+                <motion.div
+                  animate={{ y: [0, -3, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <FiDownload className="mr-2 inline-block" />
+                </motion.div>
+                <span>{t('hero.downloadCV')}</span>
+              </Button>
+            </motion.div>
           </motion.div>
 
           {/* Social Links */}
@@ -245,7 +279,7 @@ const HeroSection = () => {
             className="flex justify-center space-x-6 mb-8"
             variants={itemVariants}
           >
-            {Object.entries(SOCIAL_LINKS).map(([platform, url]) => {
+            {Object.entries(SOCIAL_LINKS).map(([platform, url], index) => {
               const icons = {
                 github: FiGithub,
                 linkedin: FiLinkedin,
@@ -264,11 +298,25 @@ const HeroSection = () => {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-gray-600 hover:text-blue-600"
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="p-3 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 relative group"
+                  initial={{ opacity: 0, y: 20, scale: 0.8 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: index * 0.1, duration: 0.5, type: "spring", stiffness: 200 }}
+                  whileHover={{ 
+                    scale: 1.2, 
+                    y: -5,
+                    rotate: [0, -10, 10, -10, 0],
+                    transition: { duration: 0.5 }
+                  }}
+                  whileTap={{ scale: 0.9 }}
                 >
-                  <Icon className="w-6 h-6" />
+                  <Icon className="w-6 h-6 relative z-10" />
+                  <motion.div
+                    className="absolute inset-0 bg-blue-600 rounded-full opacity-0 group-hover:opacity-20 blur-xl"
+                    initial={{ scale: 0.8 }}
+                    whileHover={{ scale: 1.5 }}
+                    transition={{ duration: 0.3 }}
+                  />
                 </motion.a>
               );
             })}

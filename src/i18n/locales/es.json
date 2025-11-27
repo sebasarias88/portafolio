@@ -28,6 +28,7 @@
     "description": "Soy un Desarrollador Full Stack apasionado con experiencia en tecnologías web modernas. Me encanta crear aplicaciones eficientes, escalables y fáciles de usar que resuelvan problemas del mundo real.",
     "personalInfo": "Información Personal",
     "myStory": "Mi Historia",
+    "myStoryContent": "Mi viaje como Desarrollador Full Stack comenzó con una profunda curiosidad por entender cómo funcionan las aplicaciones web. A lo largo de los años, me he especializado en construir soluciones modernas y escalables utilizando tecnologías de vanguardia. En el frontend, creo experiencias de usuario intuitivas con React, Next.js y TypeScript, asegurando diseños perfectos con Tailwind CSS. En el backend, diseño APIs y servicios robustos usando Node.js, NestJS y Express.js, implementando endpoints REST y GraphQL que potencian integraciones fluidas. Mi experiencia se extiende al diseño y gestión de bases de datos, trabajando con PostgreSQL, MySQL, MongoDB y soluciones modernas como Supabase y Firebase para garantizar integridad y rendimiento de los datos. También soy apasionado por las prácticas DevOps, usando Docker para containerización y AWS para infraestructura en la nube, permitiendo despliegues escalables. Más allá del código, aprovecho herramientas de automatización como n8n para optimizar flujos de trabajo y aumentar la productividad. Cada proyecto es una oportunidad para aprender, innovar y entregar soluciones que generen un impacto real.",
     "secondDescription": "Cuando no estoy programando, puedes encontrarme explorando nuevas tecnologías, contribuyendo a proyectos de código abierto, o compartiendo conocimiento con la comunidad de desarrolladores.",
     "keySkills": "Habilidades Clave",
     "professionalAchievements": "Logros Profesionales",
@@ -68,8 +69,10 @@
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
-      "database": "Base de Datos",
-      "tools": "Herramientas y Otros"
+      "database": "Bases de Datos",
+      "apis": "APIs",
+      "devops": "DevOps y Cloud",
+      "others": "Otros"
     }
   },
   "projects": {

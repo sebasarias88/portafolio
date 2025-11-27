@@ -28,6 +28,7 @@
     "description": "I'm a passionate Full Stack Developer with expertise in modern web technologies. I love creating efficient, scalable, and user-friendly applications that solve real-world problems.",
     "personalInfo": "Personal Information",
     "myStory": "My Story",
+    "myStoryContent": "My journey as a Full Stack Developer began with a deep curiosity for how web applications work. Over the years, I've specialized in building modern, scalable solutions using cutting-edge technologies. On the frontend, I craft intuitive user experiences with React, Next.js, and TypeScript, ensuring pixel-perfect designs with Tailwind CSS. On the backend, I architect robust APIs and services using Node.js, NestJS, and Express.js, implementing REST and GraphQL endpoints that power seamless integrations. My expertise extends to database design and management, working with PostgreSQL, MySQL, MongoDB, and modern solutions like Supabase and Firebase to ensure data integrity and performance. I'm also passionate about DevOps practices, using Docker for containerization and AWS for cloud infrastructure, enabling scalable deployments. Beyond coding, I leverage automation tools like n8n to streamline workflows and increase productivity. Every project is an opportunity to learn, innovate, and deliver solutions that make a real impact.",
     "secondDescription": "When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing knowledge with the developer community.",
     "keySkills": "Key Skills",
     "professionalAchievements": "Professional Achievements",
@@ -69,7 +70,9 @@
       "frontend": "Frontend",
       "backend": "Backend",
       "database": "Database",
-      "tools": "Tools & Others"
+      "apis": "APIs",
+      "devops": "DevOps & Cloud",
+      "others": "Others"
     }
   },
   "projects": {
