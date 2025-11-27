@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { FiUser, FiCode, FiAward, FiMapPin, FiMail, FiCalendar, FiDownload } from 'react-icons/fi';
+import { FiUser, FiCode, FiAward, FiMapPin, FiMail, FiCalendar } from 'react-icons/fi';
 import { Card, Button, Section, Container } from '../../shared/components';
 import { useTranslation } from 'react-i18next';
 import { PORTFOLIO_INFO, SKILLS } from '../../shared/constants';
@@ -50,30 +49,6 @@ const AboutSection = () => {
     }
   };
 
-  const handleDownloadCV = () => {
-    try {
-      const link = document.createElement('a');
-      // Use absolute path for better compatibility
-      link.href = `${window.location.origin}${PORTFOLIO_INFO.cvUrl}`;
-      link.download = 'CV_Sebastian_Arias.pdf';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      
-      // Append to body, click, and remove
-      document.body.appendChild(link);
-      link.click();
-      
-      // Clean up after a short delay
-      setTimeout(() => {
-        document.body.removeChild(link);
-      }, 100);
-    } catch (error) {
-      console.error('Error downloading CV:', error);
-      // Fallback: open in new tab if download fails
-      window.open(PORTFOLIO_INFO.cvUrl, '_blank');
-    }
-  };
-
   const stats = [
     { label: t('about.stats.yearsExperience', 'Years Experience'), value: '3+', icon: FiCalendar },
     { label: t('about.stats.projectsCompleted', 'Projects Completed'), value: '20+', icon: FiCode },
@@ -83,19 +58,19 @@ const AboutSection = () => {
 
   const achievements = [
     {
-      title: t('about.achievements.fullStack.title', 'Full Stack Development'),
-      description: t('about.achievements.fullStack.description', 'Built scalable web applications using modern technologies'),
+      title: t('about.achievements.problemSolver.title', 'Problem Solver'),
+      description: t('about.achievements.problemSolver.description', 'Solved complex technical challenges in production environments'),
       year: '2023'
     },
     {
       title: t('about.achievements.react.title', 'React Specialist'),
       description: t('about.achievements.react.description', 'Developed complex user interfaces with React ecosystem'),
-      year: '2022'
+      year: '2024'
     },
     {
-      title: t('about.achievements.problemSolver.title', 'Problem Solver'),
-      description: t('about.achievements.problemSolver.description', 'Solved complex technical challenges in production environments'),
-      year: '2021'
+      title: t('about.achievements.fullStack.title', 'Full Stack Development'),
+      description: t('about.achievements.fullStack.description', 'Built scalable web applications using modern technologies'),
+      year: '2025'
     }
   ];
 
@@ -376,20 +351,6 @@ const AboutSection = () => {
                   className="shadow-lg hover:shadow-xl transition-shadow"
                 >
                   {t('about.viewMyWork', 'View My Work')}
-                </Button>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={handleDownloadCV}
-                  className="bg-green-600 hover:bg-green-700 text-white shadow-lg hover:shadow-xl transition-shadow flex items-center gap-2"
-                >
-                  <FiDownload className="w-5 h-5" />
-                  {t('hero.downloadCV', 'Download CV')}
                 </Button>
               </motion.div>
             </div>

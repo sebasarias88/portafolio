@@ -1,11 +1,11 @@
-import React from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { FiGlobe, FiChevronDown } from 'react-icons/fi'
 
 const LanguageSelector = () => {
   const { i18n } = useTranslation()
-  const [isOpen, setIsOpen] = React.useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
   const languages = [
     { code: 'en', name: 'English', flag: '🇺🇸' },

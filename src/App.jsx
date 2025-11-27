@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react'
+import { Suspense, lazy } from 'react'
 import { ErrorBoundary, LoadingSpinner } from './shared/components'
 import { Navigation } from './features/navigation'
 import { ThemeProvider } from './shared/context/ThemeContext'

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   FiMail, FiMapPin, FiPhone, FiSend, FiCheck, FiAlertCircle,
